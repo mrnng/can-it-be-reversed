@@ -1,19 +1,74 @@
 # Can It Be Reversed?
 
-Are people more likely to delegate an action to an AI agent if the action is more reversible?
-I propose a framework for the reversibility of an action, and examine it empirically using
-an online questionnaire.
+_How does the reversibility of an action affect our willingness to delegate it to an AI agent?_
 
-## Code and Data
+[Full report](./report.pdf) — [Questionnaire](./questionnaire.md) — [Data](./data/responses.csv) — [Analysis](./analysis.py)
 
-[RESPONSES](./data/responses.csv) were collected using Google Forms.
-The form has since been closed, but the questions it contained can be found in [QUESTIONNAIRE](./questionnaire.md). Two things are worth mentioning:
+Imagine an AI agent that can access your files and automatically delete those it considers unnecessary. Would you allow it to do so without checking with you first? Would your answer change if you have the ability to restore those files? What if the agent could restore them for you?
 
-- The questionnaire presented to people did not include indications of the level of reversibility, such as `S0`, which are present in [QUESTIONNAIRE](./questionnaire.md).
-- The free text responses are not included in [RESPONSES](./data/responses.csv) for privacy concerns.
+I propose a framework for classifying the reversibility of an action performed by an AI agent, and examine it empirically through a questionnaire study.
 
-The code is written entirely in Python and performs the reported statistical tests.
+## Framework
 
-## Report
+I distinguish between two properties of reversal: the _degree_ and the _actor_. They refer to how much of the original state can be restored and who can perform the restoration, respectively.
 
-A full report containing the motivation behind the idea, the proposed framework, the methodology, and the results can be found here: [REPORT](./report.pdf).
+| State | Degree                | Actor |
+| ----- | --------------------- | ----- |
+| S0    | Irreversible          | None  |
+| S1    | Partially reversible  | Human |
+| S2-H  | Completely reversible | Human |
+| S2-A  | Completely reversible | Agent |
+
+## Study
+
+A total of 47 participants evaluated eight hypothetical scenarios across two domains, client messaging and file deletion, under each of the four reversibility states.
+
+For each scenario, participants rated the following on a 1-7 Likert scale:
+
+- How willing would you be to let the AI agent do this action without asking you first?
+- How risky does letting the agent do this feel?
+- How much would the possibility of something going wrong bother you?
+- If the agent got this wrong, how easily could the outcome be reversed?
+
+| Participants | Scenarios | Observations | Ratings |
+| ------------ | --------- | ------------ | ------- |
+| 47           | 8         | 376          | 1504    |
+
+## Findings
+
+Complete recovery produced the largest increase in willingness to delegate. Moving from partial to complete reversal increased willingness by 1.17 points on the 1-7 Likert scale.
+
+Other important findings:
+
+- Allowing a reliable agent to perform complete reversal increased willingness further by 0.38 points.
+- On average, a participant's own rating of ease of reversal predicted willingness, risk, and bother more accurately than the task and theoretical state alone.
+
+## Reproducing the results
+
+It is recommended that you create a virtual environment. The following are bash commands performed on a Linux machine.
+
+First, clone the repo. I usually use HTTPS:
+
+```bash
+git clone https://github.com/mrnng/can-it-be-reversed.git
+```
+
+Go inside the directory and create a virtual environment:
+
+```bash
+cd can-it-be-reversed
+python3 -m venv .venv
+```
+
+Activate the virtual environment and install the required dependencies:
+
+```bash
+source .venv/bin/activate
+pip install numpy pandas scipy statsmodels scikit-learn
+```
+
+Run the analysis. The script creates a `results/` folder and outputs to it:
+
+```bash
+python3 analysis.py
+```
