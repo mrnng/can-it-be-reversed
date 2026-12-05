@@ -271,8 +271,6 @@ def mixed_effects_contrasts(df, model, value, n_boot=20000, seed=20261104):
     n = len(wide)
 
     # resample whole participants, preserving their eight related ratings
-    # these pointwise intervals and participant t tests allow different state
-    # responses across participants; they are separate from model Wald tests
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, n, size=(n_boot, n))
     differences = np.diff(pooled, axis=1)
@@ -329,8 +327,6 @@ def correct_mixed_effects_contrasts(results):
 
 def domain_state_interaction(df, value):
     # test the three state-by-domain contrasts at the participant level
-    # Hotelling's test allows arbitrary covariance among these contrasts
-    # its F reference is approximate for these bounded ordinal ratings
     states = ["S0", "S1", "S2-H", "S2-A"]
     wide = df.pivot(index="participant", columns=["domain", "state"], values=value)
     domain_diff = np.column_stack([
@@ -351,7 +347,6 @@ def domain_state_interaction(df, value):
 
 def rating_quality_flags(df):
     # flag invariant profiles and later-numbered copies of identical profiles
-    # these are sensitivity checks, not proof that a response is invalid
     outcomes = ["willingness", "risk", "bother", "reversibility"]
     wide = df.pivot(index="participant", columns="task", values=outcomes).sort_index()
     invariant = []

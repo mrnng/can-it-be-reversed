@@ -4,25 +4,12 @@ import os
 import pandas as pd
 from utils import *
 
-# keep the original data directory, or use responses.csv beside this script
-script_directory = os.path.dirname(os.path.abspath(__file__))
-data_file = "./data/responses.csv"
-if not os.path.isfile(data_file):
-    data_file = os.path.join(script_directory, "responses.csv")
-
-parser = argparse.ArgumentParser(description="Analyze the reversibility survey responses.")
-parser.add_argument("responses", nargs="?", default=data_file, help="path to the responses CSV")
-data_file = parser.parse_args().responses
-
-results_directory = os.path.join(script_directory, "results")
-os.makedirs(results_directory, exist_ok=True)
-
 # constants
 OUTCOMES = ["reversibility", "willingness", "risk", "bother"]
 
-# load dataset
+# load and prepare dataset
+data_file = "./data/responses.csv"
 df = pd.read_csv(data_file)
-
 df = prepare_repeated_data(df)
 
 # split by domain
@@ -144,8 +131,7 @@ mixed_effects_results.to_csv(os.path.join(results_directory, "mixed_effects_mode
 contrast_results.to_csv(os.path.join(results_directory, "marginal_contrasts.csv"), index=False)
 interaction_results.to_csv(os.path.join(results_directory, "domain_state_interactions.csv"), index=False)
 
-# display the same point estimates and pointwise bootstrap intervals as Table 2
-# the p values above are participant-contrast t tests, not model Wald p values
+# display point estimates and pointwise bootstrap intervals
 adjacent = contrast_results["comparison"].str.contains("->")
 table_results = contrast_results.loc[adjacent].copy()
 table_results["estimate_and_CI"] = table_results.apply(
@@ -162,7 +148,6 @@ print()
 table_results.to_csv(os.path.join(results_directory, "paper_table_2.csv"))
 
 # repeat the models and contrasts without the flagged rating profiles
-# everyone remains in the main analysis; identical ratings may be legitimate
 invariant, duplicate_later, excluded = rating_quality_flags(df)
 quality_results = pd.DataFrame({
     "participant": excluded,
@@ -201,10 +186,7 @@ sensitivity_models.to_csv(os.path.join(results_directory, "sensitivity_models.cs
 sensitivity_fixed_effects = pd.concat(all_sensitivity_fixed_effects, ignore_index=True)
 sensitivity_fixed_effects.to_csv(os.path.join(results_directory, "sensitivity_fixed_effects.csv"), index=False)
 
-# free-text answers are not in responses.csv, so qualitative counts cannot be
-# calculated here; do not insert manually copied qualitative counts as results
-
-# predict the ratings using reversibility and other survey information
+# predict the ratings using reversibility and other features
 df_prediction = pd.concat([
     df_domain_1.assign(domain="file"),
     df_domain_2.assign(domain="messaging")
