@@ -1,11 +1,13 @@
-import argparse
 import os
-
 import pandas as pd
 from utils import *
 
 # constants
 OUTCOMES = ["reversibility", "willingness", "risk", "bother"]
+
+# create a directory for the results
+results_directory = "./results"
+os.makedirs(results_directory, exist_ok=True)
 
 # load and prepare dataset
 data_file = "./data/responses.csv"
