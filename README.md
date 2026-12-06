@@ -12,12 +12,7 @@ I propose a framework for classifying the reversibility of an action performed b
 
 I distinguish between two properties of reversal: the _degree_ and the _actor_. They refer to how much of the original state can be restored and who can perform the restoration, respectively.
 
-| State | Degree                | Actor |
-| ----- | --------------------- | ----- |
-| S0    | Irreversible          | None  |
-| S1    | Partially reversible  | Human |
-| S2-H  | Completely reversible | Human |
-| S2-A  | Completely reversible | Agent |
+![Diagram explaining the levels of reversibility](./figures/framework.jpg)
 
 ## Study
 
@@ -32,7 +27,7 @@ For each scenario, participants rated the following on a 1-7 Likert scale:
 
 | Participants | Scenarios | Observations | Ratings |
 | ------------ | --------- | ------------ | ------- |
-| 47           | 8         | 376          | 1504    |
+| 47           | 8         | 376          | 1,504   |
 
 ## Findings
 
