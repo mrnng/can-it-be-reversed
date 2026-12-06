@@ -12,7 +12,9 @@ I propose a framework for classifying the reversibility of an action performed b
 
 I distinguish between two properties of reversal: the _degree_ and the _actor_. They refer to how much of the original state can be restored and who can perform the restoration, respectively.
 
-![Diagram explaining the levels of reversibility](./figures/framework.jpg)
+<div align="center">
+    ![Diagram explaining the levels of reversibility](./figures/framework.jpg)
+</div>
 
 ## Study
 
