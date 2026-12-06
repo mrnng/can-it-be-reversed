@@ -61,7 +61,7 @@ Activate the virtual environment and install the required dependencies:
 
 ```bash
 source .venv/bin/activate
-pip install numpy pandas scipy statsmodels scikit-learn
+pip install -r requirements.txt
 ```
 
 Run the analysis. The script creates a `results/` folder and outputs to it:
